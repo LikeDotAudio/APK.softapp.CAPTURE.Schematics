@@ -1,0 +1,13 @@
+{
+  "id": "SCANALIZER_Extractor_Schematics",
+  "name": "Schematics & CAD Extractor",
+  "icon": "\ud83d\udd0d",
+  "group": "Scanalyzer",
+  "subGroup": "1 \u00b7 Scan",
+  "stage": "10",
+  "kind": "extractor",
+  "class": "execution",
+  "description": "EXECUTION: DEVICE UNDER TEST \u2014 Schematic layout finder, CAD layer parser, and circuit diagram extractor.",
+  "topic": "APK.audio/Gui/Display/SCANALIZER_Extractor_Schematics",
+  "autostart": false
+}
