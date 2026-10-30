@@ -12,11 +12,11 @@
 ---
 
 ## ⚙️ Repository Overview
-This repository holds **three source files that are byte-for-byte copies of files living in the Scanalyzer**, plus a manifest. It has no build of its own: no `Cargo.toml`, no `package.json`, and the TypeScript file imports siblings (`./types`, `./imageClassifier`, `./tree`, `./ocr`, `./svgConverter`) that are not here. The code runs only where the originals are compiled:
+This repository holds **three source files copied from the Scanalyzer**, plus a manifest. The two `.rs` files are byte-identical; `schematicsFinder.ts` differs only in defining `escapeHTML` inline where the Scanalyzer copy imports it from `./lib/html`. It has no build of its own: no `Cargo.toml`, no `package.json`, and the TypeScript file imports siblings (`./types`, `./imageClassifier`, `./tree`, `./ocr`, `./svgConverter`) that are not here. The code runs only where the originals are compiled:
 
-| File here | Original (checked identical with `diff`, 2026-10-30) | What it does |
+| File here | Original (checked with `diff`, 2026-10-30) | What it does |
 |---|---|---|
-| `schematicsFinder.ts` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/schematicsFinder.ts` | Browser tab `renderSchematicsTab()`: classifies every loaded image and keeps the ones that read as a schematic (classifier verdict `SCHEMATIC_DIAGRAM`, a `📐` badge, or a filename keyword such as `schematic`, `circuit`, `dwg`, `blueprint`). Shows a list, the classifier's traits and metrics, and two buttons — OCR (`runOCR`) and vectorize (`convertImageToSVG`, see `CAPTURE.Vectorizer`). |
+| `schematicsFinder.ts` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/schematicsFinder.ts` | Browser tab `renderSchematicsTab()`: classifies every loaded image and keeps the ones that read as a schematic (classifier verdict `SCHEMATIC_DIAGRAM`, a `📐` badge, or a filename keyword such as `schematic`, `circuit`, `dwg`, `blueprint`). Shows a list (file names, paths and traits escaped with `escapeHTML`), the classifier's traits and metrics, and two buttons — OCR (`runOCR`) and vectorize (`convertImageToSVG`, see `CAPTURE.Vectorizer`). |
 | `cad_plugin.rs` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/plugins/cad_plugin.rs` | `CadPlugin::parse_file(path, ext)`: reads a 16-byte header and tags `.dwg` / `.dxf` / `.ai` / `.eps` files (`#autocad_dwg`, `#illustrator_vector`, …), recognising the `AC10` DWG magic, `%!PS` and the `PK\x03\x04` PDF-based AI. Used by `graphics_suite_rs/src/file_sorter.rs`. |
 | `dxf_plugin.rs` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/plugins/dxf_plugin.rs` | `DxfPlugin::parse_bytes()` / `parse_file()`: a line-pair DXF group-code reader — AutoCAD version from `$ACADVER` (`AC1009`…`AC1032`), entity counts inside `ENTITIES`, layer names (code 8), and text strings (codes 1 and 3). `svg_preview` is always `None`. Used by `file_sorter.rs` and by the `POST /api/dxf-parse` route of `graphics_suite_rs/src/server.rs`. |
 
@@ -45,7 +45,7 @@ What the code actually does, in the ecosystem's vocabulary (`Documentation/🏛P
 
 ## ⚠️ Known gaps
 * The three files are copies; a fix made in the Scanalyzer does not reach them, and a fix made here does not reach the Scanalyzer.
-* `schematicsFinder.ts` writes `item.name` and `item.relativePath` into `innerHTML` without escaping.
+* Classifier confidences render through `formatConfidence()`: an image the classifier could not read shows "not measured", and its metrics show `—`.
 
 ## 🛣 Plans
 Plans live only in `Documentation/🛣Roadmap/roadmap.htm` at the APK.audio root.
