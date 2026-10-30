@@ -12,4 +12,4 @@ Is `CAPTURE.Schematics` deployed? Written by `.apk.scripts/smoke.py` from the mo
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.Schematics`
 
-<!-- smoke:sig 995004c3595a since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig d0bba2069832 since 2026-10-30 12:51 EDT -->
