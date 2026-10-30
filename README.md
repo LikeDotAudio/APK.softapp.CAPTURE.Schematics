@@ -14,7 +14,7 @@
 ---
 
 ## ⚙️ Repository Overview
-This repository holds **three source files copied from the Scanalyzer**, plus a manifest. The two `.rs` files are byte-identical; `schematicsFinder.ts` differs only in defining `escapeHTML` inline where the Scanalyzer copy imports it from `./lib/html`. It has no build of its own: no `Cargo.toml`, no `package.json`, and the TypeScript file imports siblings (`./types`, `./imageClassifier`, `./tree`, `./ocr`, `./svgConverter`) that are not here. The code runs only where the originals are compiled:
+This repository holds **three source files copied from the Scanalyzer**, plus a manifest. All three are byte-identical; `SCANALYZER.Like.audio/01_CAPTURES/sync_copies.py --check` (run by the root `scanalyzer.yml`) fails on any drift from the Scanalyzer originals; `--write` copies them over. It has no build of its own: no `Cargo.toml`, no `package.json`, and the TypeScript file imports siblings (`./types`, `./imageClassifier`, `./tree`, `./ocr`, `./svgConverter`) that are not here. The code runs only where the originals are compiled:
 
 | File here | Original (checked with `diff`, 2026-10-30) | What it does |
 |---|---|---|

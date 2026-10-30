@@ -1,5 +1,6 @@
-import { FileItem } from './types';
-import { classifyImage, formatConfidence, ImageClassification } from './imageClassifier';
+import type { FileItem } from './types';
+import { classifyImage, formatConfidence, type ImageClassification } from './imageClassifier';
+import { escapeHTML } from './lib/html';
 import { formatBytes } from './tree';
 import { runOCR } from './ocr';
 import { convertImageToSVG } from './svgConverter';
@@ -159,10 +160,4 @@ function isSchematicFilename(path: string): boolean {
   const lower = path.toLowerCase();
   const keywords = ['dwg', 'schematic', 'diagram', 'circuit', 'layout', 'blueprint', 'trace', 'drawing', 'outline', 'knit', 'dwgs', 'iss', 'prelim', 't1202a', 'm480c', 'st2442', 'l3242a'];
   return keywords.some(k => lower.includes(k));
-}
-
-/** Escape text for HTML built from template strings, including double-quoted attributes.
- *  (The Scanalyzer copy imports the same function from ./lib/html.) */
-function escapeHTML(str: string): string {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }

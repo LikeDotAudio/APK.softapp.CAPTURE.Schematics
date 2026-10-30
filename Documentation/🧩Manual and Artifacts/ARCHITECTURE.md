@@ -8,7 +8,7 @@ How to use it and how it works inside. Three source files and a manifest, no bui
 
 | File here | Runs as | Entry point |
 |---|---|---|
-| `schematicsFinder.ts` | `Web_Front/src/schematicsFinder.ts` (that copy imports `escapeHTML` from `./lib/html`; this one defines it inline) | `renderSchematicsTab(list, output, files)` |
+| `schematicsFinder.ts` | `Web_Front/src/schematicsFinder.ts` (identical) | `renderSchematicsTab(list, output, files)` |
 | `cad_plugin.rs` | `graphics_suite_rs/src/plugins/cad_plugin.rs` (identical) | `CadPlugin::parse_file(path, ext)` |
 | `dxf_plugin.rs` | `graphics_suite_rs/src/plugins/dxf_plugin.rs` (identical) | `DxfPlugin::parse_bytes` / `parse_file` |
 | `display.json` | the OS app walker | topic `APK.audio/Gui/Display/SCANALIZER_Extractor_Schematics`, no `app` key |
