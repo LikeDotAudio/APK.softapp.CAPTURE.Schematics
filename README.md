@@ -1,21 +1,51 @@
 # CAPTURE.Schematics
 
-> 📷 **Capture Schematics** — Data Capture, Ingestion & Scrapers module for the  ecosystem.
+> 📷 **Schematics & CAD Extractor** — the schematic and CAD-file extractor of the Scanalyzer, filed as its own repository in the APK.audio Softapps tree.
 
 ---
 
 ## 🧩 Architectural Role
-* **Family**: 
-* **Category**: 
-* **Pipeline Stage**: 
+* **Family**: Softapps · `CAPTURE` (data capture, ingestion and scrapers)
+* **Category**: `Scanalyzer` group, sub-group `1 · Scan` (`display.json`)
+* **Pipeline Stage**: `10` — Device Under Test (`display.json` `"stage": "10"`)
 
 ---
 
 ## ⚙️ Repository Overview
-This repository is a modular, standalone component of the  Softapps suite. It operates as an independent Git repository integrated as a submodule under .
+This repository holds **three source files that are byte-for-byte copies of files living in the Scanalyzer**, plus a manifest. It has no build of its own: no `Cargo.toml`, no `package.json`, and the TypeScript file imports siblings (`./types`, `./imageClassifier`, `./tree`, `./ocr`, `./svgConverter`) that are not here. The code runs only where the originals are compiled:
+
+| File here | Original (checked identical with `diff`, 2026-10-30) | What it does |
+|---|---|---|
+| `schematicsFinder.ts` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/schematicsFinder.ts` | Browser tab `renderSchematicsTab()`: classifies every loaded image and keeps the ones that read as a schematic (classifier verdict `SCHEMATIC_DIAGRAM`, a `📐` badge, or a filename keyword such as `schematic`, `circuit`, `dwg`, `blueprint`). Shows a list, the classifier's traits and metrics, and two buttons — OCR (`runOCR`) and vectorize (`convertImageToSVG`, see `CAPTURE.Vectorizer`). |
+| `cad_plugin.rs` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/plugins/cad_plugin.rs` | `CadPlugin::parse_file(path, ext)`: reads a 16-byte header and tags `.dwg` / `.dxf` / `.ai` / `.eps` files (`#autocad_dwg`, `#illustrator_vector`, …), recognising the `AC10` DWG magic, `%!PS` and the `PK\x03\x04` PDF-based AI. Used by `graphics_suite_rs/src/file_sorter.rs`. |
+| `dxf_plugin.rs` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/plugins/dxf_plugin.rs` | `DxfPlugin::parse_bytes()` / `parse_file()`: a line-pair DXF group-code reader — AutoCAD version from `$ACADVER` (`AC1009`…`AC1032`), entity counts inside `ENTITIES`, layer names (code 8), and text strings (codes 1 and 3). `svg_preview` is always `None`. Used by `file_sorter.rs` and by the `POST /api/dxf-parse` route of `graphics_suite_rs/src/server.rs`. |
+
+Paths above are relative to `PODS/POD.THIN/Softapps/`.
 
 ---
 
 ## 🚀 Usage & Integration
-* **Web Portal Entry**:  / 
-* **Remote Repository**: 
+* **Web Portal Entry**: none of its own. `display.json` has no `entry`/`tech` and the folder has no page, so the OS application walker (`PODS/POD.THIN/WEB.OsApi/SRC/server.py`, `walk_project()`) lists it as a **folder** app at stage 10. The working screen is the Scanalyzer's Schematics tab.
+* **Run it**: build and run the Scanalyzer — `graphics_suite_rs` (`cargo run -- serve`, default `127.0.0.1:26303`) for the Rust side, `Web_Front` for the tab. Nothing in this repository runs on its own.
+* **Tests**: none here.
+* **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Schematics.git`
+* **MQTT**: the manifest names `APK.audio/Gui/Display/SCANALIZER_Extractor_Schematics` as its display topic; no code in this repository publishes or subscribes.
+
+---
+
+## 🏛 Philosophy
+What the code actually does, in the ecosystem's vocabulary (`Documentation/🏛Philosophy`):
+
+* **Unknown says unknown.** When a file cannot be opened, `CadPlugin::empty()` and `DxfPlugin::empty()` return `"Unknown"` / `"Unknown DXF"` and `is_vector_drawing: false` rather than a guessed type (`cad_plugin.rs`, `dxf_plugin.rs`) — refusal over fabrication, at the scale of one file.
+* **Read the bytes, not the name — mostly.** The CAD plugin checks magic numbers before naming a format version (`cad_plugin.rs`). The schematic *finder*, by contrast, also trusts filenames: `isSchematicFilename()` keys on words including part numbers like `t1202a` and `m480c` from one specific corpus (`schematicsFinder.ts`).
+* **Thick core, soft front.** Parsing lives in Rust (`*.rs`), the inspector in the browser (`schematicsFinder.ts`); they meet over HTTP (`/api/dxf-parse`) rather than by linking.
+* **Lossy on purpose.** The DXF reader counts and lists; it does not render (`svg_preview: None`) and does not claim to.
+
+---
+
+## ⚠️ Known gaps
+* The three files are copies; a fix made in the Scanalyzer does not reach them, and a fix made here does not reach the Scanalyzer.
+* `schematicsFinder.ts` writes `item.name` and `item.relativePath` into `innerHTML` without escaping.
+
+## 🛣 Plans
+Plans live only in `Documentation/🛣Roadmap/roadmap.htm` at the APK.audio root.
