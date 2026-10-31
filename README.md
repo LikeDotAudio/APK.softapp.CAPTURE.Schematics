@@ -23,10 +23,9 @@ Until 2026-10-30 this repository held byte-identical copies of Scanalyzer source
 Nothing here publishes on the bus; the dead `topic` this manifest used to declare was dropped (2026-10-30 audit).
 
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Schematics
-* **Also linked as**: The Scanalyzer repo still links this folder in as the symlink `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.Schematics`. That link is Scanalyzer's to remove (handoff filed 2026-10-30); nothing in this repo depends on it.
 
 ## End state (decided 2026-10-30)
-This repo stays as a **launcher alias**: one `display.json` with a `route` into the OS Scanalyzer window, plus this wiki. It is not archived — the tile keeps its place in Scanalyzer `1 · Scan` and the history of the retired copies stays reachable. Moving the folder means nothing to any other repo once Scanalyzer drops its `01_CAPTURES` symlink.
+This repo stays as a **launcher alias**: one `display.json` with a `route` into the OS Scanalyzer window, plus this wiki. It is not archived — the tile keeps its place in Scanalyzer `1 · Scan` and the history of the retired copies stays reachable. No other repo links to this folder's path (Scanalyzer's `01_CAPTURES` symlink was removed 2026-10-30, SCANALYZER 1dc4f43).
 
 ## 📚 Documentation
 The wiki — principles, architecture, delivery — starts at [Documentation/README.md](Documentation/README.md).
