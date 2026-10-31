@@ -5,8 +5,8 @@ There is nothing to build or run here. The functions this repository used to cop
 
 | Was here | Lives at (under `PODS/POD.THIN/Softapps/`) | How it runs |
 |---|---|---|
-| `cad_plugin.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/plugins/cad_plugin.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/plugins/cad_plugin.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
-| `dxf_plugin.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/plugins/dxf_plugin.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/plugins/dxf_plugin.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
+| `cad_plugin.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/plugins/cad_plugin.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/plugins/cad_plugin.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
+| `dxf_plugin.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/plugins/dxf_plugin.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/plugins/dxf_plugin.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
 | `schematicsFinder.ts` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/schematicsFinder.ts`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/schematicsFinder.ts) | bundled into the Scanalyzer web app (`npm run build` in `Web_Front`) |
 
 ## Files
